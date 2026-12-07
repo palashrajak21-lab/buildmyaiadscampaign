@@ -439,16 +439,19 @@ fbq('track','ViewContent',{content_name:'Performance Marketing Starter Library',
 </div>
 <script>
 (function(){
-  var KEY='wpop_shown', el=document.getElementById('wpop'), shown=false;
-  try{ if(sessionStorage.getItem(KEY)) return; }catch(e){}
+  /* Shows 5 s after the page loads, and again 5 s after every close. Resets on refresh. */
+  var el=document.getElementById('wpop'), isOpen=false, timer=null, tracked=false, DELAY=5000;
   function open(){
-    if(shown) return; shown=true;
-    try{ sessionStorage.setItem(KEY,'1'); }catch(e){}
+    if(isOpen) return; isOpen=true; clearTimeout(timer);
     el.classList.add('on');
-    try{ fbq('trackCustom','PopupShown',{content_name:'Starter Library popup'}); }catch(e){}
+    if(!tracked){ tracked=true; try{ fbq('trackCustom','PopupShown',{content_name:'Starter Library popup'}); }catch(e){} }
   }
-  function close(){ el.classList.remove('on'); }
-  setTimeout(open, 5000);
+  function close(){
+    if(!isOpen) return; isOpen=false;
+    el.classList.remove('on');
+    clearTimeout(timer); timer=setTimeout(open, DELAY);
+  }
+  timer=setTimeout(open, DELAY);
   document.addEventListener('mouseout', function(e){
     if(!e.relatedTarget && e.clientY <= 0) open();
   });
