@@ -425,6 +425,7 @@ fbq('track','ViewContent',{content_name:'Performance Marketing Starter Library',
   <footer>
     <div class="big">Come to the session with the language. <span class="g">We build the operator on top of it.</span></div>
     <div>Curated for the <a class="site" href="https://buildmyaifreedom.com/" target="_blank" rel="noopener">Build My Ai Ads Campaign Cohort</a> by <a class="hn" href="https://instagram.com/highnitin" target="_blank" rel="noopener">HighNitin</a> — a starting point, not the finish line.</div>
+    <div class="fine" style="margin-top:10px"><a class="site" href="/contact/">Contact</a> · <a class="site" href="/privacy-policy/">Privacy Policy</a> · <a class="site" href="/terms-and-conditions/">Terms &amp; Conditions</a> · <a class="site" href="/refund-policy/">Refund Policy</a> · Not intended for anyone under 18</div>
     <div class="fine"><a class="site" href="https://buildmyaifreedom.com/" target="_blank" rel="noopener">buildmyaifreedom.com</a> · <a class="site" href="https://instagram.com/highnitin" target="_blank" rel="noopener">@highnitin</a></div>
   </footer>
 
@@ -464,5 +465,20 @@ document.addEventListener('click',function(e){
   try{ fbq('trackCustom','WorkshopClick',{placement:place}); }catch(err){}
 });
 </script>
+<script>
+(function(){
+  var marks=[25,50,75,100], sent={};
+  function check(){
+    var d=document.documentElement, h=d.scrollHeight-window.innerHeight;
+    var pct = h<=0 ? 100 : Math.round((window.scrollY||d.scrollTop)/h*100);
+    marks.forEach(function(m){
+      if(pct>=m && !sent[m]){ sent[m]=1; try{ fbq('trackCustom','ScrollDepth',{percent:m, content_name:'Performance Marketing Starter Library'}); }catch(e){} }
+    });
+    if(sent[100]) window.removeEventListener('scroll',check);
+  }
+  window.addEventListener('scroll',check,{passive:true});
+})();
+</script>
+<script src="/legal/site-notice.js" defer></script>
 </body>
 </html>

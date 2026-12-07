@@ -561,6 +561,9 @@
     .form-submit:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(245,166,35,.45);animation:none}
     .form-submit:disabled{opacity:.6;cursor:not-allowed;transform:none;animation:none}
     .form-privacy{font-size:11px;color:var(--muted);text-align:center;margin-top:12px}
+    .form-consent{display:flex;gap:10px;align-items:flex-start;font-size:12.5px;line-height:1.45;color:var(--muted);margin:4px 0 14px;cursor:pointer;text-align:left}
+    .form-consent input{width:18px;height:18px;flex:none;margin-top:1px;accent-color:var(--gold);cursor:pointer}
+    .form-consent a{color:var(--gold)}
     .form-security-badges{display:flex;justify-content:center;gap:16px;margin-top:10px;flex-wrap:wrap}
     .phone-wrap{display:flex;gap:8px}
     .phone-country{background:var(--alt);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:13px 10px;font-size:14px;color:var(--white);font-family:'Inter',sans-serif;flex-shrink:0;cursor:pointer;outline:none;transition:border-color .2s}
@@ -1446,12 +1449,13 @@
     <div class="container">
       <div class="brand">BuildMyAi<span style="color:var(--white)">AdsCampaign</span></div>
       <div class="foot-links">
-        <a href="mailto:support@buildmyaifreedom.com">Contact</a>
-        <a href="#">Privacy Policy</a>
-        <a href="#">Terms & Conditions</a>
-        <a href="#">Refund Policy</a>
+        <a href="/contact/">Contact</a>
+        <a href="/privacy-policy/">Privacy Policy</a>
+        <a href="/terms-and-conditions/">Terms & Conditions</a>
+        <a href="/refund-policy/">Refund Policy</a>
       </div>
       <p class="copy">© 2026 BuildMyAiAdsCampaign · Nitin Joshi · All Rights Reserved · buildmyaiadscampaign.com</p>
+      <p style="font-size:11px;color:var(--muted);margin-top:8px">Operated by SCALEUPGENIUSHUB LLP, Nagpur · This site is not intended for anyone under 18.</p>
       <p style="font-size:11px;color:var(--muted);margin-top:8px">This site is not a part of the Facebook website or Facebook Inc. FACEBOOK is a trademark of META PLATFORMS, Inc.</p>
     </div>
   </footer>
@@ -1494,6 +1498,7 @@
           <div class="field-error" id="phone-error">Please enter a valid 10-digit number</div>
         </div>
         <input type="hidden" id="f-price" name="price" value="99" />
+        <label class="form-consent"><input type="checkbox" id="f-consent" required /><span>I am 18 or older and I agree to the <a href="/privacy-policy/" target="_blank">Privacy Policy</a> &amp; <a href="/terms-and-conditions/" target="_blank">Terms</a>, and to receive workshop updates on WhatsApp &amp; email.</span></label>
         <button class="form-submit" type="submit" id="submit-btn">🔒 Pay ₹99 & Secure My Seat →</button>
         <p class="form-privacy">🔒 Your information is 100% secure. We never spam.</p>
         <div class="form-security-badges">
@@ -1856,5 +1861,6 @@
   <script>
     setTimeout(function(){ document.getElementById('waBubble').style.display = 'block'; }, 5000);
   </script>
+<script src="/legal/site-notice.js" defer></script>
 </body>
 </html>
