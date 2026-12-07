@@ -54,6 +54,14 @@
   .day .t{font-family:var(--disp); font-weight:600; font-size:17px; margin-bottom:4px}
   .day .d{color:var(--muted); font-size:13.5px}
 
+  .day.dws{grid-column:1/-1; display:flex; align-items:center; justify-content:space-between; gap:14px 22px; flex-wrap:wrap;
+    border:1px solid var(--lime-line); background:linear-gradient(150deg, rgba(198,242,74,.16), var(--panel2) 62%); transition:border-color .15s ease}
+  .day.dws:hover{border-color:var(--lime)}
+  .day.dws .txt{flex:1 1 320px}
+  .day.dws .go{font-family:var(--disp); font-weight:700; font-size:14px; color:#0b0d11; background:var(--lime); padding:10px 16px; border-radius:999px; white-space:nowrap}
+  .day.dws .go .ar{display:inline-block; transition:transform .15s ease}
+  .day.dws:hover .go .ar{transform:translateX(4px)}
+
   /* sections */
   section{margin-top:46px}
   .shead{display:flex; align-items:center; gap:12px; margin-bottom:6px}
@@ -81,6 +89,13 @@
   .open .ar{transition:transform .15s ease; display:inline-block}
   .card:hover .open .ar{transform:translateX(4px)}
 
+  /* workshop card */
+  .card.ws{border-color:var(--lime-line); background:linear-gradient(150deg, rgba(198,242,74,.16), var(--panel) 62%)}
+  .card.ws:hover{border-color:var(--lime); background:linear-gradient(150deg, rgba(198,242,74,.22), var(--panel2) 62%)}
+  .card.ws .pill{color:#0b0d11; background:var(--lime)}
+  .card.ws .src{color:var(--lime)}
+  .card.ws .open{font-weight:700}
+
   /* glossary */
   .gloss{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px 26px; margin-top:6px}
   .term{border-bottom:1px solid var(--line); padding-bottom:12px}
@@ -101,6 +116,17 @@
     .wordmark{font-size:12px; letter-spacing:.06em}
     .byline{font-size:12px}
   }
+
+  /* workshop popup */
+  .wpop{position:fixed; inset:0; z-index:100; display:none; align-items:center; justify-content:center; padding:16px; background:rgba(5,6,9,.78); backdrop-filter:blur(3px)}
+  .wpop.on{display:flex; animation:wpf .25s ease}
+  .wpop-box{position:relative; width:min(420px, 100%); max-height:calc(100vh - 32px); max-height:calc(100dvh - 32px)}
+  .wpop-box a{display:block}
+  .wpop-box img{display:block; width:100%; height:auto; max-height:calc(100vh - 32px); max-height:calc(100dvh - 32px); object-fit:contain; border-radius:16px; box-shadow:0 20px 60px rgba(0,0,0,.6)}
+  .wpop-x{position:absolute; top:-12px; right:-12px; width:36px; height:36px; border-radius:50%; border:1px solid var(--line); background:var(--panel2); color:var(--ink); font-size:20px; line-height:1; cursor:pointer}
+  .wpop-x:hover{border-color:var(--lime); color:var(--lime)}
+  @media (max-width:480px){ .wpop-x{top:6px; right:6px; background:rgba(11,13,17,.85)} }
+  @keyframes wpf{from{opacity:0}to{opacity:1}}
 </style>
 </head>
 <body>
@@ -129,6 +155,14 @@
         <div class="t">Google + Measurement</div>
         <div class="d">Google Search & Performance Max, then GA4 and conversion tracking. Finish by opening the real accounts.</div>
       </div>
+      <a class="day dws" href="/?utm_source=starter-library&amp;utm_medium=card&amp;utm_content=how-to-use">
+        <div class="txt">
+          <span class="k">THEN · LIVE WORKSHOP · ₹99</span>
+          <div class="t">Put it all to work in 2 hours</div>
+          <div class="d">Join the Build My Ai Ads Campaign workshop on Zoom (Sundays, 11 AM – 1 PM IST) and launch a live campaign with Nitin and Claude. No ads experience needed.</div>
+        </div>
+        <span class="go">Save my seat <span class="ar">→</span></span>
+      </a>
     </div>
   </div>
 
@@ -137,6 +171,13 @@
     <div class="shead"><span class="sq"></span><h2>1 · Fundamentals &amp; how paid ads work</h2></div>
     <p class="ssub">Start here. The funnel, how a buyer moves, and where paid advertising fits before you touch a single platform.</p>
     <div class="grid">
+      <a class="card ws" href="/?utm_source=starter-library&amp;utm_medium=card&amp;utm_content=m1">
+        <span class="pill">Live workshop · ₹99</span>
+        <h3>Launch your first campaign, live</h3>
+        <div class="src">Build My Ai Ads Campaign · Sundays, 11 AM – 1 PM IST</div>
+        <p>Skip months of theory. In 2 hours on Zoom, Nitin walks you through launching a real performance marketing campaign with Claude. No ads experience needed.</p>
+        <span class="open">Save my seat <span class="ar">→</span></span>
+      </a>
       <a class="card" href="https://academy.hubspot.com/" target="_blank" rel="noopener">
         <span class="pill">Courses · Free</span>
         <h3>HubSpot Academy</h3>
@@ -166,6 +207,13 @@
     <div class="shead"><span class="sq"></span><h2>2 · Meta Ads (Facebook &amp; Instagram)</h2></div>
     <p class="ssub">The core of paid social — campaign structure, objectives, targeting, the pixel/CAPI, and Advantage+.</p>
     <div class="grid">
+      <a class="card ws" href="/?utm_source=starter-library&amp;utm_medium=card&amp;utm_content=m2">
+        <span class="pill">Live workshop · ₹99</span>
+        <h3>Meta ads, built with AI</h3>
+        <div class="src">Build My Ai Ads Campaign · Sundays, 11 AM – 1 PM IST</div>
+        <p>Generate ad hooks, copy and CTAs in minutes with Claude, then launch a live Meta campaign inside the workshop.</p>
+        <span class="open">Save my seat <span class="ar">→</span></span>
+      </a>
       <a class="card" href="https://www.facebook.com/business/learn" target="_blank" rel="noopener">
         <span class="pill">Courses · Free</span>
         <h3>Meta Blueprint</h3>
@@ -216,6 +264,13 @@
     <div class="shead"><span class="sq"></span><h2>3 · Google Ads</h2></div>
     <p class="ssub">Search, Performance Max, and Shopping — keywords, match types, Quality Score, and bidding.</p>
     <div class="grid">
+      <a class="card ws" href="/?utm_source=starter-library&amp;utm_medium=card&amp;utm_content=m3">
+        <span class="pill">Live workshop · ₹99</span>
+        <h3>Same thinking, live</h3>
+        <div class="src">Build My Ai Ads Campaign · Sundays, 11 AM – 1 PM IST</div>
+        <p>Google or Meta, the logic is the same: right person, right message, right offer. See it put to work on a real Meta campaign in 2 hours.</p>
+        <span class="open">Save my seat <span class="ar">→</span></span>
+      </a>
       <a class="card" href="https://skillshop.withgoogle.com/googleads/" target="_blank" rel="noopener">
         <span class="pill">Courses · Free</span>
         <h3>Google Skillshop — Ads</h3>
@@ -245,6 +300,13 @@
     <div class="shead"><span class="sq"></span><h2>4 · Measurement &amp; analytics</h2></div>
     <p class="ssub">The part most people skip and shouldn't. Conversion tracking, GA4, and reading whether it actually worked.</p>
     <div class="grid">
+      <a class="card ws" href="/?utm_source=starter-library&amp;utm_medium=card&amp;utm_content=m4">
+        <span class="pill">Live workshop · ₹99</span>
+        <h3>Read your numbers without an agency</h3>
+        <div class="src">Build My Ai Ads Campaign · Sundays, 11 AM – 1 PM IST</div>
+        <p>Learn to audit a funnel with Claude and see exactly where leads drop, and what to fix first.</p>
+        <span class="open">Save my seat <span class="ar">→</span></span>
+      </a>
       <a class="card" href="https://skillshop.withgoogle.com/" target="_blank" rel="noopener">
         <span class="pill">Courses · Free</span>
         <h3>Google Analytics (GA4)</h3>
@@ -274,6 +336,13 @@
     <div class="shead"><span class="sq"></span><h2>5 · Go hands-on</h2></div>
     <p class="ssub">Reading only gets you so far. Open the real tools, click around, and get the interfaces into muscle memory.</p>
     <div class="grid">
+      <a class="card ws" href="/?utm_source=starter-library&amp;utm_medium=card&amp;utm_content=m5">
+        <span class="pill">Live workshop · ₹99</span>
+        <h3>Do it live, with help</h3>
+        <div class="src">Build My Ai Ads Campaign · Sundays, 11 AM – 1 PM IST</div>
+        <p>Bring your laptop. Open Ads Manager with Nitin and launch a live campaign inside the 2-hour workshop.</p>
+        <span class="open">Save my seat <span class="ar">→</span></span>
+      </a>
       <a class="card" href="https://adsmanager.facebook.com/" target="_blank" rel="noopener">
         <span class="pill">Tool</span>
         <h3>Meta Ads Manager</h3>
@@ -340,5 +409,32 @@
   </footer>
 
 </div>
+
+<div class="wpop" id="wpop" role="dialog" aria-modal="true" aria-label="Build My Ai Ads Campaign workshop">
+  <div class="wpop-box">
+    <button class="wpop-x" type="button" aria-label="Close">&times;</button>
+    <a href="/?source=popup&amp;utm_source=popup"><img src="workshop-popup.webp" width="1122" height="1402" alt="2 ghante mein Meta campaign live. Book my seat, ₹99"></a>
+  </div>
+</div>
+<script>
+(function(){
+  var KEY='wpop_shown', el=document.getElementById('wpop'), shown=false;
+  try{ if(sessionStorage.getItem(KEY)) return; }catch(e){}
+  function open(){
+    if(shown) return; shown=true;
+    try{ sessionStorage.setItem(KEY,'1'); }catch(e){}
+    el.classList.add('on');
+  }
+  function close(){ el.classList.remove('on'); }
+  setTimeout(open, 5000);
+  document.addEventListener('mouseout', function(e){
+    if(!e.relatedTarget && e.clientY <= 0) open();
+  });
+  el.addEventListener('click', function(e){ if(e.target===el) close(); });
+  el.querySelector('.wpop-x').addEventListener('click', close);
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape') close(); });
+  var img=new Image(); img.src='workshop-popup.webp';
+})();
+</script>
 </body>
 </html>
