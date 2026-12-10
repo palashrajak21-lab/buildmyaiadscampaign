@@ -127,6 +127,10 @@ svg.i{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-widt
 .off{background:var(--hot-soft);color:var(--hot);font-weight:800;font-size:14px;padding:6px 10px;border-radius:8px}
 .cta-row{display:flex;flex-direction:column;align-items:flex-start;max-width:460px}
 .cta-row .btn{width:100%}
+.btn.cta-2l{flex-direction:column;gap:3px;padding-top:10px;padding-bottom:10px;text-align:center;line-height:1.2}
+.btn.cta-2l .l1{display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn.cta-2l .l2{font-size:12px;font-weight:600;opacity:.85;line-height:1.3}
+.sticky .btn.cta-2l .l2{font-size:10.5px}
 .proof{display:flex;align-items:center;gap:14px;margin-top:20px}
 .avs{display:flex}
 .avs span{width:38px;height:38px;border-radius:50%;border:2.5px solid var(--bg);margin-left:-10px;display:grid;place-items:center;font-size:13px;font-weight:800;color:#fff;background:var(--brand);overflow:hidden}
@@ -377,7 +381,7 @@ const CONFIG = {
   eventBadge: "60-day live cohort · Selection by call",
   headline: "Run your own AI ads, funnels & automation in <hl>60 days</hl>",
   subheadline: "For coaches, consultants and business owners done depending on agencies. Book a ₹999 qualification call with Nitin. Not selected? Full refund.",
-  facts: [ ["rupee","Call fee","₹999, adjusted"], ["users","Cohort fee","₹14,999 (usually ₹75,000)"], ["calendar","Duration","60 days · 9 sessions"], ["video","Format","Hybrid · LMS + live classes"] ],
+  facts: [ ["rupee","Call fee","₹999 now · ₹13,999 after the call"], ["users","Cohort fee","₹14,999 (usually ₹75,000)"], ["calendar","Duration","60 days · 9 sessions"], ["video","Format","Hybrid · LMS + live classes"] ],
   proofLine: [],
   avatars: [],
   heroVisual: null,
@@ -443,14 +447,14 @@ const CONFIG = {
   guarantee: ["100% refund", "If you're not selected after the qualification call, your ₹999 is refunded in full. If you are selected, the ₹999 is adjusted against your ₹14,999 cohort fee."],
   payMethods: "Secure checkout by Razorpay · UPI · Cards · Net banking",
   faqs: [ ["What happens after I pay ₹999?","Nitin and a team member get on a qualification call with you to understand your business and check if the cohort is the right fit."],
-          ["Is the ₹999 adjusted in the cohort fee?","Yes. If you're selected, the ₹999 is adjusted against the ₹14,999 cohort fee and you pay only the balance to join."],
+          ["Is the ₹999 adjusted in the cohort fee?","Yes. If you're selected, the ₹999 is adjusted against the cohort fee. Upon confirmation and discussion on the call, the balance of ₹13,999 is paid immediately after the call to join."],
           ["What if I'm not selected?","You get a full refund of your ₹999."],
           ["How much is the cohort?","₹14,999 for the full 60 days. The program is usually priced at ₹75,000."],
           ["How does the program run?","It's a hybrid program. You get the LMS with all lessons and resources as soon as you join, attend live classes on Saturday and Sunday from 8–10 PM IST, implement on weekdays, and come prepared for the next session."],
           ["When do the bonuses unlock?","The CRM, workshops, Claude subscription and community are included from the start. The Andromeda course and the WhatsApp and ChatGPT ads challenges unlock after Week 4."],
           ["Why only 5 seats per batch?","So Nitin and the team can stay accountable to every member through all 60 days."] ],
   finalTitle: "Stop paying the agency. Start owning the game.",
-  finalSub: "Book your ₹999 qualification call. Full refund if you're not selected.",
+  finalSub: "Book your ₹999 qualification call. Selected? Pay the ₹13,999 balance right after the call. Not selected? Full refund.",
   footer: { company:"BuildMyAiAdsCampaign · Nitin Joshi", contact:"support@buildmyaifreedom.com", links:[["Website","https://buildmyaiadscampaign.com/"],["Contact","/contact/"],["Privacy","/privacy-policy/"],["Terms","/terms-and-conditions/"],["Refund policy","/refund-policy/"]],
             disclaimer:"Operated by SCALEUPGENIUSHUB LLP, Nagpur. Not intended for anyone under 18. Results vary by person and business; testimonials are individual experiences, not guarantees. This site is not a part of the Facebook website or Facebook Inc. Additionally, this site is not endorsed by Facebook in any way. FACEBOOK is a trademark of META PLATFORMS, Inc." },
   packs: [],
@@ -609,6 +613,9 @@ const ctaFull=`${C.ctaText} for ${C.price}`;
 $$('.cta').forEach(a=>a.href=C.ctaUrl);
 $$('.cta-price').forEach(a=>a.innerHTML=`${ctaFull} <svg class="i"><path d="M5 12h14M13 6l6 6-6 6"/></svg>`);
 $('#sticky-btn').textContent=C.ctaText;
+/* added 10 Dec: the two-step payment is written on every booking button */
+$$('.cta-price').forEach(a=>{a.classList.add('cta-2l');a.innerHTML='<span class="l1">Pay ₹999 for qualification call <svg class="i"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="l2">Upon confirmation &amp; discussion, ₹13,999 to be paid immediately after the call</span>';});
+$('#sticky-btn').innerHTML='<span class="l1">Pay ₹999 for the call</span><span class="l2">₹13,999 after the call, on confirmation</span>';$('#sticky-btn').classList.add('cta-2l');
 $$('.p-price').forEach(e=>e.textContent=C.price);
 $$('.p-mrp').forEach(e=>e.textContent=C.mrp);
 set('#logo',C.logo?`<img src="${C.logo}" alt="${C.brandName}">`:C.brandName);
